@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Boots | Chaussures de Football Personnalisées</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config for Shadcn UI Dark Mode Aesthetics -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        background: '#09090b', // zinc-950
+                        foreground: '#fafafa', // zinc-50
+                        card: '#09090b',
+                        'card-foreground': '#fafafa',
+                        popover: '#09090b',
+                        'popover-foreground': '#fafafa',
+                        primary: '#fafafa',
+                        'primary-foreground': '#18181b', // zinc-900
+                        secondary: '#27272a', // zinc-800
+                        'secondary-foreground': '#fafafa',
+                        muted: '#27272a',
+                        'muted-foreground': '#a1a1aa', // zinc-400
+                        accent: '#27272a',
+                        'accent-foreground': '#fafafa',
+                        destructive: '#7f1d1d', // red-900
+                        'destructive-foreground': '#fafafa',
+                        border: '#27272a',
+                        input: '#27272a',
+                        ring: '#d4d4d8', // zinc-300
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'hero-glow': 'conic-gradient(from 180deg at 50% 50%, #2a8af6 0deg, #a853ba 180deg, #e92a67 360deg)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.foreground');
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Shadcn UI specific component styles mapped to custom classes */
+        .glass-nav {
+            background: rgba(9, 9, 11, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid theme('colors.border');
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #fff, #a1a1aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .text-gradient-primary {
+            background: linear-gradient(to right, #3b82f6, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hide scrollbar for clean look in tables */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col selection:bg-zinc-800 selection:text-white">
+
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full z-50 glass-nav transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-8 h-8 rounded bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center font-bold text-white shadow-lg">
+                        CB
+                    </div>
+                    <span class="font-bold text-xl tracking-tight">Custom Boots</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#concept" class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Le Concept</a>
+                    <a href="#avantages" class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Avantages</a>
+                    <a href="#tarifs" class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Tarifs & Packs</a>
+                    <a href="#processus" class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Comment ça marche</a>
+                </nav>
+
+                <!-- CTA -->
+                <div class="hidden md:flex">
+                    <a href="#contact" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 bg-primary text-primary-foreground hover:bg-zinc-200 h-10 px-4 py-2 shadow-sm">
+                        Créer ma paire
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-muted-foreground hover:text-foreground focus:outline-none p-2">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-background border-b border-border absolute w-full z-40">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                <a href="#concept" class="block px-3 py-2 rounded-md text-base font-medium text-muted-foreground hover:text-foreground hover:bg-secondary">Le Concept</a>
+                <a href="#avantages" class="block px-3 py-2 rounded-md text-base font-medium text-muted-foreground hover:text-foreground hover:bg-secondary">Avantages</a>
+                <a href="#tarifs" class="block px-3 py-2 rounded-md text-base font-medium text-muted-foreground hover:text-foreground hover:bg-secondary">Tarifs & Packs</a>
+                <a href="#processus" class="block px-3 py-2 rounded-md text-base font-medium text-muted-foreground hover:text-foreground hover:bg-secondary">Processus</a>
+                <a href="#contact" class="block px-3 py-2 mt-4 text-center rounded-md text-base font-medium bg-primary text-primary-foreground hover:bg-zinc-200">Créer ma paire</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-16">
+        
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden py-20 lg:py-32">
+            <!-- Background Glow -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/20 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+            
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                    <div class="max-w-2xl" data-aos="fade-right">
+                        <div class="inline-flex items-center rounded-full border border-zinc-800 bg-zinc-900/50 px-3 py-1 text-xs font-medium text-zinc-300 mb-6 backdrop-blur-sm">
+                            <span class="flex h-2 w-2 rounded-full bg-blue-500 mr-2"></span>
+                            Est. 2023 • Football Personnalisé
+                        </div>
+                        <h1 class="text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]">
+                            Ton Identité.<br>
+                            <span class="text-gradient-primary">Tes Crampons.</span>
+                        </h1>
+                        <p class="text-lg text-muted-foreground mb-8 max-w-xl leading-relaxed">
+                            Transforme tes chaussures de football en un objet d'expression personnelle. Choisis parmi nos modèles ou apporte ta propre paire pour une personnalisation totale.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#tarifs" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors bg-primary text-primary-foreground hover:bg-zinc-200 h-12 px-8 shadow-md">
+                                Voir les Packs
+                                <i data-lucide="arrow-right" class="ml-2 w-4 h-4"></i>
+                            </a>
+                            <a href="#concept" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors border border-border bg-transparent hover:bg-secondary text-foreground h-12 px-8">
+                                Découvrir le concept
+                            </a>
+                        </div>
+                        
+                        <div class="mt-10 flex items-center gap-4 text-sm text-muted-foreground">
+                            <div class="flex -space-x-2">
+                                <img class="inline-block h-8 w-8 rounded-full ring-2 ring-background object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=64&h=64" alt=""/>
+                                <img class="inline-block h-8 w-8 rounded-full ring-2 ring-background object-cover" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=64&h=64" alt=""/>
+                                <img class="inline-block h-8 w-8 rounded-full ring-2 ring-background object-cover" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=64&h=64" alt=""/>
+                            </div>
+                            <p>Rejoint des centaines de joueurs satisfaits</p>
+                        </div>
+                    </div>
+                    
+                    <div class="relative lg:ml-auto w-full max-w-lg" data-aos="fade-left" data-aos-delay="200">
+                        <div class="aspect-square rounded-2xl border border-zinc-800 bg-zinc-900 overflow-hidden relative shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1600250395378-958b417c8261?q=80&w=1000&auto=format&fit=crop" alt="Crampons personnalisés" class="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity duration-500 hover:scale-105 transform">
+                            <div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent pointer-events-none"></div>
+                            <div class="absolute bottom-6 left-6 right-6">
+                                <div class="bg-zinc-950/80 backdrop-blur-md border border-zinc-800 rounded-lg p-4 flex justify-between items-center">
+                                    <div>
+                                        <p class="font-semibold text-sm">Modèle Unique</p>
+                                        <p class="text-xs text-muted-foreground">Pack Pro • Dégradé & Logo</p>
+                                    </div>
+                                    <div class="flex gap-1">
+                                        <i data-lucide="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                                        <i data-lucide="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                                        <i data-lucide="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                                        <i data-lucide="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                                        <i data-lucide="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Concept Section -->
+        <section id="concept" class="py-20 bg-zinc-950 border-t border-border">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                    <h2 class="text-3xl font-bold tracking-tight mb-4">L'art de la personnalisation</h2>
+                    <p class="text-muted-foreground">Custom Boots se positionne à la croisée du sport et de la créativité. Nous ne modifions pas seulement des couleurs, nous forgeons votre identité sur le terrain.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Card 1 -->
+                    <div class="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6 flex flex-col hover:border-zinc-700 hover:bg-zinc-900 transition-colors" data-aos="fade-up" data-aos-delay="100">
+                        <div class="h-12 w-12 rounded-lg bg-blue-500/10 flex items-center justify-center mb-4 text-blue-500">
+                            <i data-lucide="palette" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-semibold mb-2">Couleurs Inédites</h3>
+                        <p class="text-sm text-muted-foreground">Des teintes unies aux dégradés complexes et effets spéciaux. Votre imagination est la seule limite.</p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6 flex flex-col hover:border-zinc-700 hover:bg-zinc-900 transition-colors" data-aos="fade-up" data-aos-delay="200">
+                        <div class="h-12 w-12 rounded-lg bg-purple-500/10 flex items-center justify-center mb-4 text-purple-500">
+                            <i data-lucide="hash" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-semibold mb-2">Identité Joueur</h3>
+                        <p class="text-sm text-muted-foreground">Ajout de votre nom, surnom ou numéro avec des polices stylisées et uniques.</p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6 flex flex-col hover:border-zinc-700 hover:bg-zinc-900 transition-colors" data-aos="fade-up" data-aos-delay="300">
+                        <div class="h-12 w-12 rounded-lg bg-green-500/10 flex items-center justify-center mb-4 text-green-500">
+                            <i data-lucide="flag" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-semibold mb-2">Fierté Nationale</h3>
+                        <p class="text-sm text-muted-foreground">Intégration de drapeaux détaillés pour représenter vos origines avec fierté.</p>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6 flex flex-col hover:border-zinc-700 hover:bg-zinc-900 transition-colors" data-aos="fade-up" data-aos-delay="400">
+                        <div class="h-12 w-12 rounded-lg bg-pink-500/10 flex items-center justify-center mb-4 text-pink-500">
+                            <i data-lucide="hexagon" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-semibold mb-2">Symboles & Logos</h3>
+                        <p class="text-sm text-muted-foreground">Du symbole simple au design sur-mesure complexe pour un rendu 100% exclusif.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Avantages Concurrentiels -->
+        <section id="avantages" class="py-20 relative">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 lg:order-1 grid grid-cols-2 gap-4" data-aos="fade-right">
+                        <img src="https://images.unsplash.com/photo-1579290642270-4351a9956555?q=80&w=800&auto=format&fit=crop" class="rounded-xl border border-zinc-800 h-64 object-cover w-full" alt="Crampon détail">
+                        <img src="https://images.unsplash.com/photo-1511886929837-354d827aae26?q=80&w=800&auto=format&fit=crop" class="rounded-xl border border-zinc-800 h-64 object-cover w-full translate-y-8" alt="Football passion">
+                    </div>
+                    <div class="order-1 lg:order-2" data-aos="fade-left">
+                        <h2 class="text-3xl font-bold tracking-tight mb-6">Pourquoi choisir Custom Boots ?</h2>
+                        
+                        <div class="space-y-6 mt-8">
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0 mt-1">
+                                    <div class="h-8 w-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm">1</div>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold">Double option d'achat</h4>
+                                    <p class="text-muted-foreground mt-1 text-sm">Choisis une paire neuve directement dans notre store ou envoie-nous tes propres crampons actuels.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0 mt-1">
+                                    <div class="h-8 w-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm">2</div>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold">Positionnement Différenciant</h4>
+                                    <p class="text-muted-foreground mt-1 text-sm">Peu de concurrents proposent une personnalisation aussi poussée dans le football. Sortez du lot.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0 mt-1">
+                                    <div class="h-8 w-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm">3</div>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold">Pour tous les niveaux</h4>
+                                    <p class="text-muted-foreground mt-1 text-sm">Une solution accessible et de qualité professionnelle adaptée aux joueurs amateurs comme aux semi-pros.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing / Tarifs -->
+        <section id="tarifs" class="py-20 bg-zinc-950 border-y border-border">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                    <h2 class="text-3xl font-bold tracking-tight mb-4">Nos Packs Custom Complets</h2>
+                    <p class="text-muted-foreground">Choisissez la formule qui correspond à vos ambitions. (Prix de la personnalisation hors prix de la chaussure)</p>
+                </div>
+
+                <!-- Packs Grid -->
+                <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-20">
+                    <!-- Basic Pack -->
+                    <div class="rounded-xl border border-zinc-800 bg-background p-8 flex flex-col relative" data-aos="fade-up" data-aos-delay="100">
+                        <div class="mb-6">
+                            <h3 class="text-xl font-bold">Pack Basic</h3>
+                            <p class="text-sm text-muted-foreground mt-2">L'essentiel pour se démarquer.</p>
+                        </div>
+                        <div class="mb-6">
+                            <span class="text-4xl font-extrabold">400</span>
+                            <span class="text-xl font-medium text-muted-foreground">DH</span>
+                            <span class="text-sm text-muted-foreground block">à 450 DH</span>
+                        </div>
+                        <ul class="space-y-3 mb-8 flex-1">
+                            <li class="flex items-center text-sm">
+                                <i data-lucide="check" class="w-4 h-4 mr-3 text-primary"></i> 1 Couleur au choix
+                            </li>
+                            <li class="flex items-center text-sm">
+                                <i data-lucide="check" class="w-4 h-4 mr-3 text-primary"></i> Ajout du nom
+                            </li>
+                            <li class="flex items-center text-sm text-muted-foreground opacity-50">
+                                <i data-lucide="minus" class="w-4 h-4 mr-3"></i> Sans numéro
+                            </li>
+                            <li class="flex items-center text-sm text-muted-foreground opacity-50">
+                                <i data-lucide="minus" class="w-4 h-4 mr-3"></i> Sans drapeau / Logo
+                            </li>
+                        </ul>
+                        <a href="#contact" class="w-full inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors border border-zinc-800 bg-transparent hover:bg-secondary h-10 px-4">
+                            Choisir
+                        </a>
+                    </div>
+
+                    <!-- Player Pack (Highlighted) -->
+                    <div class="rounded-xl border-2 border-blue-600 bg-zinc-900/80 p-8 flex flex-col relative transform md:-translate-y-4 shadow-2xl shadow-blue-900/20" data-aos="fade-up" data-aos-delay="200">
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                            Le plus populaire
+                        </div>
+                        <div class="mb-6">
+                            <h3 class="text-xl font-bold">Pack Player</h3>
+                            <p class="text-sm text-zinc-400 mt-2">L'identité complète du joueur.</p>
+                        </div>
+                        <div class="mb-6">
+                            <span class="text-4xl font-extrabold">650</span>
+                            <span class="text-xl font-medium text-zinc-400">DH</span>
+                            <span class="text-sm text-zinc-400 block">à 750 DH</span>
+                        </div>
+                        <ul class="space-y-3 mb-8 flex-1">
+                            <li class="flex items-center text-sm">
+                                <i data-lucide="check" class="w-4 h-4 mr-3 text-blue-500"></i> 2 Couleurs
+                            </li>
+                            <li class="flex items-center text-sm">
+                                <i data-lucide="check" class="w-4 h-4 mr-3 text-blue-500"></i> Ajout du nom
+                            </li>
+                            <li class="flex items-center text-sm">
+                                <i data-lucide="check" class="w-4 h-4 mr-3 text-blue-500"></i> Ajout du numéro
+                            </li>
+                            <li class="flex items-center text-sm">
+                                <i data-lucide="check" class="w-4 h-4 mr-3 text-blue-500"></i> Drapeau au choix
+                            </li>
+                        </ul>
+                        <a href="#contact" class="w-full inline-flex items-center justify-center rounded-md text-sm font-bold transition-colors bg-blue-600 text-white hover:bg-blue-700 h-10 px-4">
+                            Choisir
+                        </a>
+                    </div>
+
+                    <!-- Pro Pack -->
+                    <div class="rounded-xl border border-zinc-800 bg-background p-8 flex flex-col relative" data-aos="fade-up" data-aos-delay="300">
+                        <div class="mb-6">
+                            <h3 class="text-xl font-bold">Pack Pro</h3>
+                            <p class="text-sm text-muted-foreground mt-2">Design sur-mesure & complexe.</p>
+                        </div>
+                        <div class="mb-6">
+                            <span class="text-4xl font-extrabold">900</span>
+                            <span class="text-xl font-medium text-muted-foreground">DH</span>
+                            <span class="text-sm text-muted-foreground block">à 1200 DH</span>
+                        </div>
+                        <ul class="space-y-3 mb-8 flex-1">
+                            <li class="flex items-center text-sm">
+                                <i data-lucide="check" class="w-4 h-4 mr-3 text-primary"></i> Design complet
+                            </li>
+                            <li class="flex items-center text-sm">
+                                <i data-lucide="check" class="w-4 h-4 mr-3 text-primary"></i> Intégration de Logo
+                            </li>
+                            <li class="flex items-center text-sm">
+                                <i data-lucide="check" class="w-4 h-4 mr-3 text-primary"></i> Effets spéciaux & Dégradés
+                            </li>
+                            <li class="flex items-center text-sm">
+                                <i data-lucide="check" class="w-4 h-4 mr-3 text-primary"></i> Totalité des options texte
+                            </li>
+                        </ul>
+                        <a href="#contact" class="w-full inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors border border-zinc-800 bg-transparent hover:bg-secondary h-10 px-4">
+                            Choisir
+                        </a>
+                    </div>
+                </div>
+
+                <!-- A La Carte Pricing Table -->
+                <div class="max-w-4xl mx-auto" data-aos="fade-up">
+                    <h3 class="text-2xl font-bold tracking-tight mb-8 text-center">Services à la carte</h3>
+                    
+                    <div class="rounded-xl border border-zinc-800 bg-background overflow-hidden">
+                        <div class="overflow-x-auto no-scrollbar">
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs uppercase bg-zinc-900 border-b border-zinc-800">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-4 font-semibold">Catégorie</th>
+                                        <th scope="col" class="px-6 py-4 font-semibold">Service</th>
+                                        <th scope="col" class="px-6 py-4 font-semibold text-right">Prix (DH)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-zinc-800">
+                                    <!-- Peinture -->
+                                    <tr class="hover:bg-zinc-900/50 transition-colors">
+                                        <td class="px-6 py-4 font-medium text-zinc-300" rowspan="3">Peinture simple</td>
+                                        <td class="px-6 py-4">Couleur unie (1 couleur)</td>
+                                        <td class="px-6 py-4 text-right font-medium">250 - 300</td>
+                                    </tr>
+                                    <tr class="hover:bg-zinc-900/50 transition-colors">
+                                        <td class="px-6 py-4">2 couleurs</td>
+                                        <td class="px-6 py-4 text-right font-medium">350 - 400</td>
+                                    </tr>
+                                    <tr class="hover:bg-zinc-900/50 transition-colors">
+                                        <td class="px-6 py-4">Dégradé / effet spécial</td>
+                                        <td class="px-6 py-4 text-right font-medium">450 - 600</td>
+                                    </tr>
+                                    
+                                    <!-- Nom/Numéro -->
+                                    <tr class="hover:bg-zinc-900/50 transition-colors border-t border-zinc-800">
+                                        <td class="px-6 py-4 font-medium text-zinc-300" rowspan="3">Ajout de nom / numéro</td>
+                                        <td class="px-6 py-4">Nom simple (1 côté)</td>
+                                        <td class="px-6 py-4 text-right font-medium">100</td>
+                                    </tr>
+                                    <tr class="hover:bg-zinc-900/50 transition-colors">
+                                        <td class="px-6 py-4">Nom + numéro</td>
+                                        <td class="px-6 py-4 text-right font-medium">150</td>
+                                    </tr>
+                                    <tr class="hover:bg-zinc-900/50 transition-colors">
+                                        <td class="px-6 py-4">Police spéciale / stylisée</td>
+                                        <td class="px-6 py-4 text-right font-medium">+ 50</td>
+                                    </tr>
+
+                                    <!-- Drapeau -->
+                                    <tr class="hover:bg-zinc-900/50 transition-colors border-t border-zinc-800">
+                                        <td class="px-6 py-4 font-medium text-zinc-300" rowspan="2">Drapeau ou pays</td>
+                                        <td class="px-6 py-4">Petit drapeau</td>
+                                        <td class="px-6 py-4 text-right font-medium">80 - 100</td>
+                                    </tr>
+                                    <tr class="hover:bg-zinc-900/50 transition-colors">
+                                        <td class="px-6 py-4">Drapeau détaillé</td>
+                                        <td class="px-6 py-4 text-right font-medium">120 - 150</td>
+                                    </tr>
+
+                                    <!-- Logo -->
+                                    <tr class="hover:bg-zinc-900/50 transition-colors border-t border-zinc-800">
+                                        <td class="px-6 py-4 font-medium text-zinc-300" rowspan="3">Logo / Symbole</td>
+                                        <td class="px-6 py-4">Symbole simple</td>
+                                        <td class="px-6 py-4 text-right font-medium">100 - 150</td>
+                                    </tr>
+                                    <tr class="hover:bg-zinc-900/50 transition-colors">
+                                        <td class="px-6 py-4">Logo détaillé</td>
+                                        <td class="px-6 py-4 text-right font-medium">200 - 300</td>
+                                    </tr>
+                                    <tr class="hover:bg-zinc-900/50 transition-colors">
+                                        <td class="px-6 py-4">Logo complexe (sur mesure)</td>
+                                        <td class="px-6 py-4 text-right font-medium">350 - 500</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="bg-zinc-900 p-4 border-t border-zinc-800 text-sm text-center text-muted-foreground flex items-center justify-center gap-2">
+                            <i data-lucide="info" class="w-4 h-4"></i>
+                            Achat de crampons en boutique : ~900 DH (Modèles Nike/Adidas) + Prix de la personnalisation.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Processus (Customer Journey) -->
+        <section id="processus" class="py-20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                    <h2 class="text-3xl font-bold tracking-tight mb-4">Le Parcours Créatif</h2>
+                    <p class="text-muted-foreground">De l'idée à la réalité. Voici comment nous transformons vos crampons.</p>
+                </div>
+
+                <div class="max-w-4xl mx-auto relative">
+                    <!-- Vertical Line connecting steps -->
+                    <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-zinc-800 -translate-x-1/2"></div>
+                    
+                    <div class="space-y-12">
+                        <!-- Step 1 -->
+                        <div class="relative flex flex-col md:flex-row items-center justify-between" data-aos="fade-up">
+                            <div class="md:w-5/12 text-right md:pr-8 mb-4 md:mb-0 hidden md:block">
+                                <h4 class="text-xl font-bold">Contact & Choix</h4>
+                                <p class="text-sm text-muted-foreground mt-2">Visite notre site, découvre nos créations sur Instagram/TikTok, et choisis d'acheter sur notre store ou d'envoyer ta paire.</p>
+                            </div>
+                            <div class="z-10 bg-zinc-950 border-4 border-zinc-950 rounded-full">
+                                <div class="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold shadow-lg shadow-white/10">1</div>
+                            </div>
+                            <div class="md:w-5/12 text-center md:text-left md:pl-8 mt-4 md:mt-0">
+                                <h4 class="text-xl font-bold md:hidden">Contact & Choix</h4>
+                                <p class="text-sm text-muted-foreground mt-2 md:hidden">Visite notre site, découvre nos créations, et choisis d'acheter ou d'envoyer ta paire.</p>
+                                <!-- Decorative element -->
+                                <div class="bg-zinc-900 border border-zinc-800 p-4 rounded-xl inline-block mt-2">
+                                    <i data-lucide="smartphone" class="w-6 h-6 text-zinc-400"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="relative flex flex-col md:flex-row items-center justify-between" data-aos="fade-up">
+                            <div class="md:w-5/12 text-center md:text-right md:pr-8 mt-4 md:mt-0 order-3 md:order-1">
+                                <h4 class="text-xl font-bold md:hidden">Validation du Design</h4>
+                                <p class="text-sm text-muted-foreground mt-2 md:hidden">Choix des couleurs, nom, numéro et validation de la commande.</p>
+                                <div class="bg-zinc-900 border border-zinc-800 p-4 rounded-xl inline-block mt-2">
+                                    <i data-lucide="pen-tool" class="w-6 h-6 text-zinc-400"></i>
+                                </div>
+                            </div>
+                            <div class="z-10 bg-zinc-950 border-4 border-zinc-950 rounded-full order-2">
+                                <div class="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold shadow-lg shadow-white/10">2</div>
+                            </div>
+                            <div class="md:w-5/12 md:pl-8 mb-4 md:mb-0 order-1 md:order-3 hidden md:block">
+                                <h4 class="text-xl font-bold">Validation du Design</h4>
+                                <p class="text-sm text-muted-foreground mt-2">Choix des couleurs, nom, numéro, logos et validation définitive de la commande avant production.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="relative flex flex-col md:flex-row items-center justify-between" data-aos="fade-up">
+                            <div class="md:w-5/12 text-right md:pr-8 mb-4 md:mb-0 hidden md:block">
+                                <h4 class="text-xl font-bold">Production & Réception</h4>
+                                <p class="text-sm text-muted-foreground mt-2">Nos artistes transforment tes crampons. Quelques jours plus tard, tu reçois ta paire personnalisée et prête à jouer.</p>
+                            </div>
+                            <div class="z-10 bg-zinc-950 border-4 border-zinc-950 rounded-full">
+                                <div class="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold shadow-lg shadow-white/10">3</div>
+                            </div>
+                            <div class="md:w-5/12 text-center md:text-left md:pl-8 mt-4 md:mt-0">
+                                <h4 class="text-xl font-bold md:hidden">Production & Réception</h4>
+                                <p class="text-sm text-muted-foreground mt-2 md:hidden">Nos artistes travaillent, et tu reçois ta paire unique.</p>
+                                <div class="bg-zinc-900 border border-zinc-800 p-4 rounded-xl inline-block mt-2">
+                                    <i data-lucide="package" class="w-6 h-6 text-zinc-400"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA / Contact -->
+        <section id="contact" class="py-24 relative overflow-hidden">
+            <div class="absolute inset-0 bg-blue-600/10"></div>
+            <!-- Decorative circle -->
+            <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/3 w-96 h-96 bg-purple-600/20 rounded-full blur-[100px] pointer-events-none"></div>
+
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 md:p-16 text-center max-w-4xl mx-auto shadow-2xl" data-aos="zoom-in">
+                    <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-6">Prêt à créer l'effet "Wow" ?</h2>
+                    <p class="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto">
+                        Rejoins la communauté Custom Boots. Contacte-nous dès maintenant sur nos réseaux pour discuter de ton projet ou passer commande.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <a href="#" class="inline-flex items-center justify-center rounded-md text-base font-medium transition-colors bg-primary text-primary-foreground hover:bg-zinc-200 h-14 px-8 shadow-md">
+                            <i data-lucide="instagram" class="w-5 h-5 mr-2"></i>
+                            DM sur Instagram
+                        </a>
+                        <a href="#" class="inline-flex items-center justify-center rounded-md text-base font-medium transition-colors border border-zinc-700 bg-zinc-950 hover:bg-zinc-800 text-foreground h-14 px-8">
+                            <svg class="w-5 h-5 mr-2" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                            Voir sur TikTok
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-950 border-t border-border py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center gap-2 mb-4 md:mb-0">
+                    <div class="w-6 h-6 rounded bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center font-bold text-white text-xs">
+                        CB
+                    </div>
+                    <span class="font-bold text-lg tracking-tight">Custom Boots</span>
+                </div>
+                
+                <div class="text-sm text-muted-foreground text-center md:text-left mb-4 md:mb-0">
+                    &copy; 2023 - 2026 Custom Boots Football. Tous droits réservés.
+                </div>
+                
+                <div class="flex gap-4">
+                    <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- ADDED: The AOS JavaScript library was missing, causing the ReferenceError -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Initialize AOS Animation
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100,
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar blur effect on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 10) {
+                header.classList.add('shadow-md');
+                header.style.background = 'rgba(9, 9, 11, 0.85)';
+            } else {
+                header.classList.remove('shadow-md');
+                header.style.background = 'rgba(9, 9, 11, 0.7)';
+            }
+        });
+    </script>
+</body>
+</html>
